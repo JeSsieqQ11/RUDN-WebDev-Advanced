@@ -1,21 +1,24 @@
 import type { Card } from "../../types/card";
 import { BoardCard } from "../BoardCard/BoardCard";
+import { useBoardFiltersStore } from "../../store/boardFilters";
 import styles from "./BoardColumn.module.css";
 
-type Props ={
-   cards: Card[];
-}
+type Props = {
+  cards: Card[];
+};
 
-export function BoardColumn(props: Props) {
+export function BoardColumn({ cards }: Props) {
+  const hideDone = useBoardFiltersStore((state) => state.hideDone);
+
+  const visibleCards = hideDone ? cards.filter((card) => !card.isDone) : cards;
+
   return (
     <section className={styles.column}>
       <h2 className={styles.title}>К выполнению</h2>
       <div className={styles.cards}>
-        {props.cards.map(card => <BoardCard 
-        title={card.title} 
-        isDone ={card.isDone}
-        />)}
-        
+        {visibleCards.map((card) => (
+          <BoardCard key={card.id} title={card.title} isDone={card.isDone} />
+        ))}
       </div>
     </section>
   );
