@@ -40,16 +40,27 @@ app.post("/cards", (req, res) => {
 });
 
 app.delete("/cards/:id", (req, res) => {
-  const index = cards.findIndex((c) => c.id === req.params.id);
+  const index = cards.findIndex((card) => card.id === req.params.id);
 
   if (index === -1) {
-    res.status(404).json({ error: "Карточка не найдена" });
+    res.status(404).json({ error: `Карточка ${req.params.id} не найдена` });
     return;
   }
 
   cards.splice(index, 1);
   res.status(204).send();
 });
+
+app.use((req, res) => {
+  res.status(404).json({ error: `Такого пути нет: ${req.method} ${req.url}` });
+});
+
+app.use(
+  (err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    console.error(err);
+    res.status(500).json({ error: "Что-то сломалось на сервере" });
+  },
+);
 
 app.listen(3001, () => {
   console.log("Сервер запущен: http://localhost:3001");
