@@ -1,6 +1,6 @@
 ## 1. API
 
-- [ ] 1.1 Добавить `deleteCard(id: string)` в `client/src/api/cards.ts` и проверить, что `DELETE /api/cards/:id` возвращает 200 (curl или json-server лог)
+- [x] 1.1 Добавить `deleteCard(id: string)` в `client/src/api/cards.ts` и проверить, что `DELETE /api/cards/:id` возвращает 200 (curl или json-server лог)
 
 ## 2. BoardCard
 
