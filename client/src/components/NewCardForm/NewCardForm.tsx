@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCard } from "../../api/cards";
+import styles from "./NewCardForm.module.css";
 
 export function NewCardForm() {
   const [title, setTitle] = useState("");
@@ -20,13 +21,14 @@ export function NewCardForm() {
   };
 
   return (
-    <div>
+    <div className={styles.form}>
       <input
+        className={styles.input}
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Название карточки"
       />
-      <button onClick={handleAdd} disabled={isPending}>
+      <button className={styles.button} onClick={handleAdd} disabled={isPending}>
         Добавить
       </button>
     </div>
