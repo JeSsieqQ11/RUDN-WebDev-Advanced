@@ -15,8 +15,28 @@ const cards: Card[] = [
 
 const app = express();
 
+app.use(express.json());
+
 app.get("/cards", (req, res) => {
   res.json(cards);
+});
+
+app.post("/cards", (req, res) => {
+  const { title } = req.body ?? {};
+
+  if (!title || typeof title !== "string" || !title.trim()) {
+    res.status(400).json({ error: "title обязателен и не может быть пустым" });
+    return;
+  }
+
+  const newCard: Card = {
+    id: String(Date.now()),
+    title: title.trim(),
+    isDone: false,
+    isUrgent: false,
+  };
+  cards.push(newCard);
+  res.status(201).json(newCard);
 });
 
 app.listen(3001, () => {
