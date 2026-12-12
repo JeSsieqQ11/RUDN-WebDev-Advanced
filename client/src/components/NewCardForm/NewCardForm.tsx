@@ -28,7 +28,7 @@ export function NewCardForm() {
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Название карточки"
       />
-      <button className={styles.button} onClick={handleAdd} disabled={isPending}>
+      <button className={styles.button} onClick={handleAdd} disabled={!title.trim() || isPending}>
         Добавить
       </button>
     </div>
